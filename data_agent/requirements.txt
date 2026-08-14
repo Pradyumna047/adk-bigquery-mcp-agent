@@ -1,0 +1,6 @@
+google-adk==2.4.*
+mcp==1.29.*
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
+
