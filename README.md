@@ -1,6 +1,6 @@
 # BigQuery Data Agent on Cloud Run
 
-A conversational data-analyst agent that answers natural-language questions about a BigQuery dataset. Built with Google's **Agent Development Kit (ADK)**, powered by **Gemini**, and grounded in live data through the **BigQuery MCP Server** — all deployed as a serverless service on **Cloud Run**.
+A conversational data-analyst agent that answers natural-language questions about a BigQuery dataset. Built with Google's **Agent Development Kit (ADK)**, powered by **Gemini**, and grounded in live data through the **BigQuery MCP Server**, all deployed as a serverless service on **Cloud Run**.
 
 Ask it something like:
 
@@ -41,11 +41,11 @@ flowchart LR
 | Data access | [BigQuery MCP Server](https://docs.cloud.google.com/bigquery/docs/use-bigquery-mcp) (Model Context Protocol) |
 | Data source | `bigquery-public-data.new_york_citibike` (public BigQuery dataset) |
 | Hosting | Google Cloud Run (serverless, containerized) |
-| Local dev / debugging | `adk web` — ADK's built-in interactive UI |
+| Local dev / debugging | `adk web` : ADK's built-in interactive UI |
 
 ## Key design points
 
-- **Read-only by design.** The MCP toolset is scoped to `get_dataset_info`, `list_table_ids`, `get_table_info`, and `execute_sql_readonly` — the agent can inspect and query data but never modify it.
+- **Read-only by design.** The MCP toolset is scoped to `get_dataset_info`, `list_table_ids`, `get_table_info`, and `execute_sql_readonly`. The agent can inspect and query data but never modify it.
 - **No hardcoded schema assumptions.** The system prompt explicitly instructs the agent to verify column types, dimensions, and joinability by querying the data first, rather than relying on prior knowledge.
 - **Identity-based auth.** The agent authenticates to the MCP server using Application Default Credentials refreshed on demand, instead of static secrets.
 - **Serverless deployment.** `adk deploy cloud_run` packages and ships the agent as a Cloud Run service in one command, optionally with a built-in web UI for demos.
@@ -79,7 +79,7 @@ Replace `YOUR_PROJECT_ID` with your Google Cloud project ID, and `CLOUD-RUN-REGI
 
 ### 2. Set environment variables
 
-Save this as `env.sh` and run `source env.sh` whenever your Cloud Shell session resets. **Do not commit `env.sh` to version control** — it can end up holding project-specific values you don't want public.
+Save this as `env.sh` and run `source env.sh` whenever your Cloud Shell session resets. **Do not commit `env.sh` to version control**, it can end up holding project-specific values you don't want public.
 
 ```bash
 # Cloud Project Id and Cloud Run region
@@ -93,7 +93,7 @@ export GOOGLE_CLOUD_LOCATION="global"        # Use global Gemini API endpoint
 
 ### 3. Enable required APIs
 
-API changes may take 2–3 minutes to take effect.
+API changes may take 2-3 minutes to take effect.
 
 ```bash
 gcloud services enable --project "${GOOGLE_CLOUD_PROJECT}" \
@@ -217,7 +217,7 @@ data_agent/
 
 ### 7. Try it locally with `adk web`
 
-`adk web` launches ADK's built-in interactive web UI for quick, local testing — not meant for production, but the fastest way to try the agent.
+`adk web` launches ADK's built-in interactive web UI for quick, local testing and not meant for production, but the fastest way to try the agent.
 
 ```bash
 uv tool run --with "mcp==1.29.*" --from "google-adk[mcp]==2.4.*" adk web --allow_origins="*" --port 8080 .
@@ -249,7 +249,7 @@ uv tool run --from google-adk==2.4.0 \
       --set-env-vars GOOGLE_GENAI_USE_ENTERPRISE=True,GOOGLE_CLOUD_PROJECT=${GOOGLE_CLOUD_PROJECT},GOOGLE_CLOUD_LOCATION=${GOOGLE_CLOUD_LOCATION}
 ```
 
-This single command builds the container, pushes it to Artifact Registry, and deploys it to Cloud Run — complete with the ADK web UI (`--with_ui`) for live demos.
+This single command builds the container, pushes it to Artifact Registry, and deploys it to Cloud Run which will complete with the ADK web UI (`--with_ui`) for live demos.
 
 ### 9. Try the deployed agent
 
